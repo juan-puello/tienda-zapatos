@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapataos JF</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Zapataos JF</div>
+            <ul class="nav-links">  
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1>Encuentra tu par ideal</h1>
+            <p>Los mejores zapatos y tenis urbanos para cada estilo</p>
+            <button class="cta-button" onclick="location.href='#productos'">Ver productos</button>
+        </section>
+
+        <section id="productos">
+            <h2>Productos Destacados</h2>
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <img src="img/tenis1.jpg" alt="Zapato Sneaker">
+                    <h3>Sneaker</h3>
+                    <p class="precio">$280.000</p>
+                    <p class="descripcion">Tenis deportivo colorido, estilo urbano moderno.</p>
+                    <button onclick="abrirDetalles('Sneaker', '$280.000', 'Tenis deportivo colorido, estilo urbano moderno.')">Ver detalles</button>
+                </div>
+                <div class="producto-card">
+                    <img src="img/tenis2.jpg" alt="Tenis Runner">
+                    <h3>Runner</h3>
+                    <p class="precio">$150.000</p>
+                    <p class="descripcion">Ideal para correr o uso casual.</p>
+                    <button onclick="abrirDetalles('Runner', '$150.000', 'Ideal para correr o uso casual.')">Ver detalles</button>
+                </div>
+                <div class="producto-card">
+                    <img src="img/tenis3.jpg" alt="Zapato Oxford">
+                    <h3>Zapato Oxford</h3>
+                    <p class="precio">$260.000</p>
+                    <p class="descripcion">Zapatos de vestir clásico.</p>
+                    <button onclick="abrirDetalles('Zapato Oxford', '$260.000', 'Zapatos de vestir clásico.')">Ver detalles</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <form>
+                <input type="text" placeholder="Nombre" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Mensaje" required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Zapataos JF. Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="modalDetalles" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+            <h3 id="modal-titulo">Producto</h3>
+            <p id="modal-precio">Precio</p>
+            <p id="modal-descripcion">Descripción</p>
+        </div>
+    </div>
+
+    <script>
+        function abrirDetalles(titulo, precio, descripcion) {
+            document.getElementById('modal-titulo').innerText = titulo;
+            document.getElementById('modal-precio').innerText = precio;
+            document.getElementById('modal-descripcion').innerText = descripcion;
+            document.getElementById('modalDetalles').style.display = 'block';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalDetalles').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modalDetalles')) {
+                cerrarModal();
+            }
+        }
+    </script>
+</body>
+</html>
+
